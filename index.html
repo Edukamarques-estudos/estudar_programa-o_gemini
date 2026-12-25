@@ -58,11 +58,18 @@ input {
     <button id="btnInstalar" type="button">📲 Instalar App</button>
     <button id="btnWhatsApp" type="button">💬 WhatsApp Web</button>
   </div>
-
+ 
   <script>
+const btnWhatsApp = document.getElementById('btnWhatsApp');
+const btnInstalar = document.getElementById('btnInstalar');
+btnInstalar.addEventListener('click', () => {
+  alert('Botão Instalar clicado!');
+});
 btnWhatsApp.addEventListener('click', () => {
-  const num = document.getElementById('campoTelefone').value.replace(/\D/g, '');
-  const msg = document.getElementById('campoMensagem').value.trim();
+  const campoTel = document.getElementById('campoTelefone');
+  const campoMsg = document.getElementById('campoMensagem');
+  const num = campoTel.value.replace(/\D/g, '');
+  const msg = campoMsg.value.trim();
 
   if (num.length < 10) {
     alert('Digite um número válido com DDD!');
@@ -70,7 +77,15 @@ btnWhatsApp.addEventListener('click', () => {
   }
 
   window.open(`https://wa.me/55${num}?text=${encodeURIComponent(msg)}`, '_blank');
+
+  campoTel.value = '';
+  campoMsg.value = '';
 });
+
+document.getElementById('campoMensagem').addEventListener('keypress', (e) => {
+  if (e.key === 'Enter') btnWhatsApp.click();
+});
+
 </script>
 
 </body>
