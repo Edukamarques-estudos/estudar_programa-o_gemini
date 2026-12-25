@@ -42,19 +42,19 @@
 <body>
 
   <h2>Laboratório de Testes (v2)</h2>
-
+<input id="campoTelefone" type="text" placeholder="DDD + Número (ex: 11999999999)">
+<input id="campoMensagem" type="text" placeholder="Digite sua mensagem...">
   <div class="barra-botoes">
     <button id="btnInstalar" type="button">📲 Instalar App</button>
     <button id="btnWhatsApp" type="button">💬 WhatsApp Web</button>
   </div>
 
   <script>
-   btnWhatsApp.addEventListener('click', () => {
-      const telefone = '5511985696949'; // 55 (Brasil) + DDD + Número
-      const texto = encodeURIComponent('Olá Mundo! Esse é o teste do meu sistema em HTML/JS.');
-      window.open(`https://wa.me/${telefone}?text=${texto}`, '_blank');
-    });
-
+btnWhatsApp.addEventListener('click', () => {
+  const telefone = '55' + document.getElementById('campoTelefone').value;
+  const texto = encodeURIComponent(document.getElementById('campoMensagem').value);
+  window.open(`https://wa.me/${telefone}?text=${texto}`, '_blank');
+});
     btnInstalar.addEventListener('click', () => {
       alert('Botão Instalar clicado!');
     });
