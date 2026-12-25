@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para Estudar - Testes</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #121212;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .barra-botoes {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    button {
+      padding: 12px 18px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    #btnInstalar {
+      background-color: #2563eb;
+      color: white;
+    }
+    #btnWhatsApp {
+      background-color: #25d366;
+      color: #000000;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Laboratório de Testes (v2)</h2>
+
+  <div class="barra-botoes">
+    <button id="btnInstalar" type="button">📲 Instalar App</button>
+    <button id="btnWhatsApp" type="button">💬 WhatsApp Web</button>
+  </div>
+
+  <script>
+    const btnWhatsApp = document.getElementById('btnWhatsApp');
+    const btnInstalar = document.getElementById('btnInstalar');
+
+    btnWhatsApp.addEventListener('click', () => {
+      window.open('https://web.whatsapp.com', '_blank');
+    });
+
+    btnInstalar.addEventListener('click', () => {
+      alert('Botão Instalar clicado!');
+    });
+  </script>
+
+</body>
+</html>
