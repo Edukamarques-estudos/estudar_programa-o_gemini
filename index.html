@@ -16,6 +16,16 @@
       height: 100vh;
       margin: 0;
     }
+
+input {
+  width: 280px;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 8px;
+  border: none;
+  font-size: 15px;
+}
+
     .barra-botoes {
       display: flex;
       gap: 12px;
@@ -51,14 +61,17 @@
 
   <script>
 btnWhatsApp.addEventListener('click', () => {
-  const telefone = '55' + document.getElementById('campoTelefone').value;
-  const texto = encodeURIComponent(document.getElementById('campoMensagem').value);
-  window.open(`https://wa.me/${telefone}?text=${texto}`, '_blank');
+  const num = document.getElementById('campoTelefone').value.replace(/\D/g, '');
+  const msg = document.getElementById('campoMensagem').value.trim();
+
+  if (num.length < 10) {
+    alert('Digite um número válido com DDD!');
+    return;
+  }
+
+  window.open(`https://wa.me/55${num}?text=${encodeURIComponent(msg)}`, '_blank');
 });
-    btnInstalar.addEventListener('click', () => {
-      alert('Botão Instalar clicado!');
-    });
-  </script>
+</script>
 
 </body>
 </html>
